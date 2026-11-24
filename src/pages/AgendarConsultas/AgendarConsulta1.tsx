@@ -121,56 +121,13 @@ Endocrinologia: ["Dr. Ricardo Azevedo", "Dra. Patrícia Nunes","Dr. André Pires
   ],
 };
 
-const disponibilidade: Record<string, Record<string, string[]>> = {
-  "Dr. João Silva": {
-    "2026-11-17": ["07:00", "07:30", "08:00", "08:30", "09:00", "09:30"],
-    "2026-11-19": ["08:00", "09:30", "11:00"],
-    "2026-11-23": ["07:30", "08:30", "10:00"],
-    "2026-12-02": ["08:00", "09:00", "10:30"],
-  },
-  "Dra. Maria Oliveira": {
-    "2026-11-18": ["08:30", "09:30", "13:30"],
-    "2026-11-20": ["07:00", "08:00", "09:00"],
-    "2026-11-24": ["10:00", "11:00", "14:00"],
-    "2026-12-03": ["07:30", "09:30", "11:00"],
-  },
-  "Dr. Carlos Pereira": {
-    "2026-11-17": ["08:30", "10:00"],
-    "2026-11-21": ["07:00", "09:30", "13:30"],
-    "2026-11-25": ["08:00", "10:00", "11:00"],
-    "2026-12-01": ["07:30", "09:00", "10:30"],
-  },
-  "Dr. Juan Pablo": {
-    "2026-11-17": ["07:00", "07:30", "08:00", "08:30", "09:00", "09:30"],
-    "2026-11-19": ["08:00", "09:30", "11:00"],
-    "2026-11-23": ["07:30", "08:30", "10:00"],
-    "2026-12-02": ["08:00", "09:00", "10:30"],
-  },
-  "Dr. Felipe Ribeiro":{
-    "2026-11-17": ["07:00", "07:30", "08:00", "08:30", "09:00", "09:30"],
-    "2026-11-19": ["08:00", "09:30", "11:00"],
-    "2026-11-23": ["07:30", "08:30", "10:00"],
-    "2026-12-02": ["08:00", "09:00", "10:30"],
-  },
-  "Dr. Rafael Souza":{
-    "2026-11-18": ["08:30", "09:30", "13:30"],
-    "2026-11-20": ["07:00", "08:00", "09:00"],
-    "2026-11-24": ["10:00", "11:00", "14:00"],
-    "2026-12-03": ["07:30", "09:30", "11:00"],
-  },
-  "Dr. Lucas Almeida":{
-    "2026-11-17": ["08:30", "10:00"],
-    "2026-11-21": ["07:00", "09:30", "13:30"],
-    "2026-11-25": ["08:00", "10:00", "11:00"],
-    "2026-12-01": ["07:30", "09:00", "10:30"],
-  },
-  "Dra. Fernanda Costa":{
-    "2026-11-17": ["07:00", "07:30", "08:00", "08:30", "09:00", "09:30"],
-    "2026-11-19": ["08:00", "09:30", "11:00"],
-    "2026-11-23": ["07:30", "08:30", "10:00"],
-    "2026-12-02": ["08:00", "09:00", "10:30"],
-  },
-  
+
+const horariosPorDiaDaSemana: Record<number, string[]> = {
+  1: ["07:30", "08:30", "10:00", "11:00", "14:00","15:00","16:00","17:00"], // segunda
+  2: ["07:30", "08:30", "10:00","11:00","14:00","15:00","16:00","17:00"], // terça
+  3: ["07:30", "08:30", "10:00", "11:00", "14:00","15:00","16:00","17:00"], // quarta
+  4: ["07:30", "08:30", "10:00", "11:00", "14:00","15:00","16:00","17:00"], // quinta
+  5: ["07:30", "08:30", "10:00","11:00","14:00","15:00","16:00","17:00"], // sexta
 };
 
 function chaveData(data: Date) {
@@ -201,9 +158,12 @@ export default function AgendarConsulta1() {
     (_, indice) => indice < primeiroDiaDaSemana ? null : indice - primeiroDiaDaSemana + 1,
   );
   const hoje = chaveData(new Date());
+
   const horariosDisponiveis = medicoSelecionado && dataSelecionada
-    ? disponibilidade[medicoSelecionado]?.[dataSelecionada] ?? []
-    : [];
+  ? horariosPorDiaDaSemana[
+      new Date(`${dataSelecionada}T12:00:00`).getDay()
+    ] ?? []
+  : [];
 
   const medicosDisponiveis = especialidadeSelecionada
   ? medicosPorEspecialidade[especialidadeSelecionada] ?? []
@@ -365,7 +325,8 @@ export default function AgendarConsulta1() {
                   {celulasCalendario.map((dia, indice) => {
                     if (dia === null) return <span key={`vazio-${indice}`} />;
                     const chave = chaveData(new Date(ano, mes, dia));
-                    const temHorario = Boolean(disponibilidade[medicoSelecionado ?? ""]?.[chave]?.length);
+                    const temHorario = Boolean(horariosPorDiaDaSemana[new Date(ano, mes, dia).getDay()]?.length);
+  
                     const desabilitada = chave < hoje || !temHorario;
                     const selecionada = dataSelecionada === chave;
                     return (
@@ -393,6 +354,7 @@ export default function AgendarConsulta1() {
             </div>
           )}
 
+          {/* Etapa 4: resumo das informações selecionadas para confirmação do agendamento */}
           {etapaAtualId === 4 && (
             <dl className="mt-5 space-y-3 text-sm text-steelBlue">
               <div>
@@ -424,6 +386,17 @@ export default function AgendarConsulta1() {
                 Voltar
               </button>
             )}
+
+            {etapaAtualId === 4 && (
+              <button
+                type="button"
+                onClick={() => alert("Agendamento confirmado!")}
+                className="mt-8 rounded-2xl bg-ceu px-4 py-1 text-white"
+              >
+                Confirmar agendamento
+              </button>
+            )}
+
             {etapaAtualId < etapas.length && (
               <button
                 type="button"
