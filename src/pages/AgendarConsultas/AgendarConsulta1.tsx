@@ -152,6 +152,7 @@ export default function AgendarConsulta1() {
   const ano = mesVisivel.getFullYear();
   const mes = mesVisivel.getMonth();
   const totalDiasNoMes = new Date(ano, mes + 1, 0).getDate();
+  
   const primeiroDiaDaSemana = new Date(ano, mes, 1).getDay();
   const celulasCalendario = Array.from(
     { length: primeiroDiaDaSemana + totalDiasNoMes },

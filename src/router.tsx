@@ -1,14 +1,13 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import Home from "./pages/Home/home";
-
 import FilaOnline from "./pages/FilaOnline/filaOnline";
-
 import AgendarConsulta1 from "@pages/AgendarConsultas/AgendarConsulta1";
 import AgendarExames1 from "@pages/AgendarExames/AgendarExames1"; 
 import AgendarExames2 from "@pages/AgendarExames/AgendarExames2";
 import MeusEncaminhamentos from "@pages/MeusEncaminhamentos/meusEncaminhamentos";
 import MeusAgendamentos from "@pages/MeusAgendamentos/meusAgendamentos";
+import Configuracoes from "@pages/Configuracoes/Configuracoes";
 
 
 
@@ -26,6 +25,7 @@ export default function AppRouter() {
         <Route path="/agendar-exames2" element={<AgendarExames2 />} />
         <Route path="/meus-encaminhamentos" element={<MeusEncaminhamentos />} />
         <Route path="/resultados-exames" element={<MeusAgendamentos />} />
+        <Route path="configuracoes" element={<Configuracoes/>}/>
 
       </Routes>
     </BrowserRouter>

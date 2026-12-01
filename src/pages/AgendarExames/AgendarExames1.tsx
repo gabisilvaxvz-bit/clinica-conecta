@@ -25,6 +25,7 @@ const catalog = [
   { name: "Vitamina D", type: "Laboratorial", unit: "Laboratório Centro", address: "Rua das Acácias, 120" },
   { name: "Beta-hCG", type: "Laboratorial", unit: "Unidade Vila Nova", address: "Av. Brasil, 450" },
 ];
+
 const today = new Date();
 today.setHours(0, 0, 0, 0);
 const toDateKey = (date: Date) => `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
@@ -46,17 +47,21 @@ export default function AgendarExames1() {
     (typeFilter === "Todos" || exam.type === typeFilter) &&
     (unitFilter === "Todas as unidades" || exam.unit === unitFilter)
   ), [examQuery, typeFilter, unitFilter]);
+
   const monthStart = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth(), 1);
   const firstWeekday = monthStart.getDay();
   const daysInMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 0).getDate();
   const days: (number | null)[] = [...Array(firstWeekday).fill(null), ...Array.from({ length: daysInMonth }, (_, i) => i + 1)];
   while (days.length % 7 !== 0) days.push(null);
+
   const monthLabel = `${monthNames[visibleMonth.getMonth()]} de ${visibleMonth.getFullYear()}`;
   const selectedDateLabel = selectedDate
     ? new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long" }).format(selectedDate)
     : "Selecione uma data";
   const canConfirm = Boolean(selectedExam && selectedDate && selectedTime);
   const changeMonth = (amount: number) => setVisibleMonth(current => new Date(current.getFullYear(), current.getMonth() + amount, 1));
+
+  
   const selectExam = (exam: (typeof catalog)[number]) => {
     setSelectedExam(exam);
     setExamQuery(exam.name);

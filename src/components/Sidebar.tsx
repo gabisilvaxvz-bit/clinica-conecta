@@ -10,7 +10,7 @@ const menu = [
   { label: "Meus agendamentos", icon: "bi-calendar-check", to: "#" },
   { label: "Fila online", icon: "bi-people", to: "/fila-online" },
   { label: "Meu perfil", icon: "bi-person", to: "#" },
-  { label: "Configurações", icon: "bi-gear", to: "#" },
+  { label: "Configurações", icon: "bi-gear", to: "/configuracoes" },
 ];
 
 const linkBase = "flex w-full items-center gap-2 whitespace-nowrap rounded-md px-2 py-2 text-xs transition hover:bg-bic hover:text-white";
