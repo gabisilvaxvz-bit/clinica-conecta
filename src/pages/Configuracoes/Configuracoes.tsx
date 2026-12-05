@@ -47,7 +47,7 @@ export default function Configuracoes (){
                     <select name="tamanho">
                         <option value="padrao">Padrão</option>
                         <option value="grande">Grande</option>
-                        <option value="media">Média</option>
+                        <option value="media">Médio</option>
                         <option value="pequeno">pequeno</option>
                     </select>
                 </div>
