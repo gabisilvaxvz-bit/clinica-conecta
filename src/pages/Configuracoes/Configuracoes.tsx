@@ -6,11 +6,33 @@ export default function Configuracoes (){
     return(    
         <Layout title="Configurações">
             <div>
-                <h1 className="text-2xl font-extrabold" bg-marinho>Configurações</h1>
-                <p>Personalize sua experiência e escolha como quer se conectar com a clínica.</p>
+                <h1 className="text-2xl font-extrabold" text-marinho>Configurações</h1>
+                <p className="text-sm font-light text-gray5">Personalize sua experiência e escolha como quer se conectar com a clínica.</p>
             </div>
-            <div>
-                <h1>Notificações e lembretes</h1>
+            <div className="flex flex-col w-[70%] gap-2 bg-white border border-borda rounded-2xl p-4  shadow-md">
+                <h1 className="text-lg font-extrabold text-marinho ">Notificações e lembretes</h1>
+                <div className="flex h-24 w-24 items-center justify-center rounded-[28px] bg-[#EEF3FB]">
+                    <svg
+                        className="h-12 w-12 text-[#1646B8]"
+                        viewBox="0 0 96 96"
+                        fill="none"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M29 62c6-5 8-11 8-21v-5c0-12 7-20 17-20s17 8 17 20v5c0 10 2 16 8 21H29Z"
+                            stroke="currentColor"
+                            strokeWidth="7"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        />
+                        <path
+                            d="M44 72c2 3 5 5 10 5s8-2 10-5"
+                            stroke="currentColor"
+                            strokeWidth="7"
+                            strokeLinecap="round"
+                        />
+                    </svg>
+                </div>
                 <p>Escolha os avisos que ajudam a organizar seu cuidado.</p>
                 <h2>Lembretes por e-mail</h2>
                 <p>Confirmações e lembretes dos seus agendamentos.</p>
@@ -20,7 +42,7 @@ export default function Configuracoes (){
                 <p>Autorizar lembretes de atendimento neste canal.</p>
                 <h2>Avisos de Resultados</h2>
                 <p>Receber um aviso quando um documento for liberado, sem detalhes clínicos na mensagem.</p>
-            </div>
+            </div> 
 
             <div>
                 <h1>Leitura e Acessibilidade</h1>
