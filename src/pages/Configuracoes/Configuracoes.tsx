@@ -1,4 +1,4 @@
-import { useState } from "react";
+
 import Layout from "@components/Layout";
 
 export default function Configuracoes (){
@@ -6,7 +6,7 @@ export default function Configuracoes (){
     return(    
         <Layout title="Configurações">
             <div>
-                <h1>Configuracoes</h1>
+                <h1 className="text-2xl font-extrabold" bg-marinho>Configurações</h1>
                 <p>Personalize sua experiência e escolha como quer se conectar com a clínica.</p>
             </div>
             <div>
@@ -62,6 +62,33 @@ export default function Configuracoes (){
                 <button>Restaurar Padrão</button>
                 <button>Salvar Preferências</button>
             </div>
+
+           
+
+           <div>
+                <h2>Segurança da conta</h2>
+                <p>Mantenha sua senha pessoal e não compartilhe o acesso ao portal.</p>
+                <button>Alterar Senha</button>
+                <span>SESSÃO ATUAL</span>
+                <p>Chrome - Computador</p>
+                <p>São Paulo</p>
+                <p><link rel="stylesheet" href="" />Encerrar outras sessões</p>
+           </div>
+
+           <div>
+                <h2>Privacidade e permissões</h2>
+                <p>Saiba como suas informações são usadas e  <br /> gerencie suas autorizações. Os avisos de <br /> atendimento
+                     são separados de contéudos <br /> institucionais.</p>
+                <p><link rel="stylesheet" href="" />Gerenciar autorizações</p>
+                <p><link rel="stylesheet" href="" />Consultar política de privacidade</p>
+                <p><link rel="stylesheet" href="" />Solicitar cópia dos meus dados</p>
+           </div>
+
+           <div>
+                <h2>Gerenciar minha conta</h2>
+                <p>Para solicitar o encerramento da conta, fale com a <br /> equipe responsável pelo portal.</p>
+                <p><link rel="stylesheet" href="" />Solicitar atendimento.</p>
+           </div>
         </Layout>
     );
 }
