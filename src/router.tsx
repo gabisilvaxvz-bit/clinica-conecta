@@ -9,7 +9,7 @@ import MeusEncaminhamentos from "@pages/MeusEncaminhamentos/meusEncaminhamentos"
 import MeusAgendamentos from "@pages/MeusAgendamentos/meusAgendamentos";
 import ResultadoExames from "@pages/ResultadoExames/resultadoExames";
 import Configuracoes from "@pages/Configuracoes/Configuracoes";
-import ProfissionalHome from "@pages/ParteDoProfissional/home";
+import ProfissionalHome from "@pages/Profissional/ParteDoProfissional/home";
 
 
 
