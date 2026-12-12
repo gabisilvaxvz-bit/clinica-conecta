@@ -7,7 +7,9 @@ import AgendarExames1 from "@pages/AgendarExames/AgendarExames1";
 import AgendarExames2 from "@pages/AgendarExames/AgendarExames2";
 import MeusEncaminhamentos from "@pages/MeusEncaminhamentos/meusEncaminhamentos";
 import MeusAgendamentos from "@pages/MeusAgendamentos/meusAgendamentos";
+import ResultadoExames from "@pages/ResultadoExames/resultadoExames";
 import Configuracoes from "@pages/Configuracoes/Configuracoes";
+import ProfissionalHome from "@pages/ParteDoProfissional/home";
 
 
 
@@ -25,9 +27,10 @@ export default function AppRouter() {
         <Route path="/agendar-exames1" element={<AgendarExames1 />} />
         <Route path="/agendar-exames2" element={<AgendarExames2 />} />
         <Route path="/meus-encaminhamentos" element={<MeusEncaminhamentos />} />
-        <Route path="/resultados-exames" element={<MeusAgendamentos />} />
+        <Route path="/resultados-exames" element={<ResultadoExames />} />
         <Route path="configuracoes" element={<Configuracoes/>}/>
         <Route path= "meus-agendamentos" element={<MeusAgendamentos/>}/>
+        <Route path="/profissional" element={<ProfissionalHome />} />
 
       </Routes>
     </BrowserRouter>
