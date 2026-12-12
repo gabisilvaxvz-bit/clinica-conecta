@@ -12,6 +12,7 @@ import Configuracoes from "@pages/Configuracoes/Configuracoes";
 
 
 
+
 export default function AppRouter() {
   return (
     <BrowserRouter>
@@ -26,6 +27,7 @@ export default function AppRouter() {
         <Route path="/meus-encaminhamentos" element={<MeusEncaminhamentos />} />
         <Route path="/resultados-exames" element={<MeusAgendamentos />} />
         <Route path="configuracoes" element={<Configuracoes/>}/>
+        <Route path= "meus-agendamentos" element={<MeusAgendamentos/>}/>
 
       </Routes>
     </BrowserRouter>

@@ -7,10 +7,11 @@ const menu = [
   { label: "Agendar exames", icon: "bi-file-medical", to: "/agendar-exames1" },
   { label: "Meus encaminhamentos", icon: "bi-arrow-right-circle", to: "/meus-encaminhamentos" },
   { label: "Resultados de exames", icon: "bi-search", to: "/resultados-exames" },
-  { label: "Meus agendamentos", icon: "bi-calendar-check", to: "#" },
+  { label: "Meus agendamentos", icon: "bi-calendar-check", to: "/meus-agendamentos" },
   { label: "Fila online", icon: "bi-people", to: "/fila-online" },
   { label: "Meu perfil", icon: "bi-person", to: "#" },
   { label: "Configurações", icon: "bi-gear", to: "/configuracoes" },
+  {label: "Sair", icon: "bi-box-arrow-right", to: "#"}
 ];
 
 const linkBase = "flex w-full items-center gap-2 whitespace-nowrap rounded-md px-2 py-2 text-xs transition hover:bg-bic hover:text-white";
