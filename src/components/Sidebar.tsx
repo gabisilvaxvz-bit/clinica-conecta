@@ -34,7 +34,14 @@ export default function Sidebar() {
                 key={item.label}
                 to={item.to}
                 aria-current={item.to === ativo || (item.to === "/agendar-exames1" && ativo === "/agendar-exames2") ? "page" : undefined}
-                className={`${linkBase} ${item.to === ativo || (item.to === "/agendar-exames1" && ativo === "/agendar-exames2") ? "bg-bic text-white" : "text-gray5"}`}
+                className={`${linkBase} ${
+                 item.label === "Sair"
+                ? "mt-5 text-red hover:bg-red/10 hover:text-red"
+                : item.to === ativo ||
+                (item.to === "/agendar-exames1" && ativo === "/agendar-exames2")
+                ? "bg-bic text-white"
+                : "text-gray5"
+}`}
               >
                 <i className={`bi ${item.icon} text-sm`} aria-hidden="true"></i>
                 {item.label}
@@ -43,16 +50,6 @@ export default function Sidebar() {
           </nav>
         </div>
 
-        <div className="mt-6 flex flex-col gap-1">
-          <Link to="/profissional" className={`${linkBase} text-gray5 hover:bg-bic hover:text-white`}>
-            <i className="bi bi-person-badge text-sm" aria-hidden="true"></i>
-            Profissional
-          </Link>
-          <a href="#" className={`${linkBase} text-red hover:bg-red/10 hover:text-red`}>
-            <i className="bi bi-box-arrow-right text-sm" aria-hidden="true"></i>
-            Sair
-          </a>
-        </div>
       </aside>
 
       <div className="flex flex-col bg-marinho text-white lg:hidden">
@@ -71,14 +68,6 @@ export default function Sidebar() {
               {item.label}
             </a>
           ))}
-          <Link
-            to="/profissional"
-            aria-current={ativo === "/profissional" ? "page" : undefined}
-            className="flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-xs text-gray5 transition hover:bg-bic hover:text-white"
-          >
-            <i className="bi bi-person-badge" aria-hidden="true"></i>
-            Profissional
-          </Link>
         </nav>
       </div>
     </>

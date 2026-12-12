@@ -49,12 +49,14 @@ function PreferenceRow({ title, description, checked, onChange }: PreferenceRowP
 
 function CardHeading({ icon, title, description }: { icon: string; title: string; description: string }) {
   return (
-    <div className="mb-3 flex items-center gap-2.5">
-      <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-iconesTopBar text-bic">
-        <i className={`bi ${icon}`} aria-hidden="true" />
+    <div className="mb-3 flex items-center gap-3">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-iconesTopBar text-bic">
+        <i className="bi bi-bell"
+          style={{ WebkitTextStroke: "1px" }}
+          aria-hidden="true" />
       </span>
       <div>
-        <h2 className="text-sm font-bold text-marinho">{title}</h2>
+        <h2 className="text-lg font-extrabold text-marinho">{title}</h2>
         <p className="text-[11px] leading-4 text-gray5">{description}</p>
       </div>
     </div>
@@ -104,16 +106,16 @@ export default function Configuracoes() {
 
   return (
     <Layout title="Configurações">
-      <div className="mx-auto w-full max-w-6xl">
+      <div className="mx-auto w-full max-w-8xl">
         <div className="mb-5">
-          <h1 className="text-xl font-bold text-marinho">Configurações</h1>
+          <h1 className="text-2xl font-extrabold text-marinho">Configurações</h1>
           <p className="text-xs text-gray5">
             Personalize sua experiência e escolha como quer se conectar com a clínica.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
-          <div className="space-y-3 lg:col-span-8">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-8">
             <section className={cardClass}>
               <CardHeading
                 icon="bi-bell"
