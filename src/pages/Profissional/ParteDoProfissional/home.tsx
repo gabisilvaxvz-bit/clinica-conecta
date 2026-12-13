@@ -1,18 +1,6 @@
-import logo from "@assets/logo.svg";
 import { Link } from "react-router-dom";
-
-const menu = [
-  { label: "Início", icon: "bi-house-door", to: "/profissional" },
-  { label: "Minha agenda", icon: "bi-calendar-week", to: "/profissional/agenda" },
-  { label: "Exames", icon: "bi-file-medical", to: "/profissional/exames" },
-  { label: "Resultado de exames", icon: "bi-clipboard2-pulse", to: "/profissional/resultados" },
-  { label: "Meus atendimentos", icon: "bi-list-ul", to: "/profissional/atendimentos" },
-  { label: "Encaminhamentos", icon: "bi-send", to: "/profissional/encaminhamentos" },
-  { label: "Fila online", icon: "bi-people", to: "/profissional/fila-online" },
-  { label: "Pacientes", icon: "bi-people", to: "/profissional/pacientes" },
-  { label: "Meu perfil", icon: "bi-person", to: "/profissional/perfil" },
-  { label: "Configurações", icon: "bi-gear", to: "/profissional/configuracoes" },
-];
+import ProfessionalSidebar from "@components/ProfessionalSidebar";
+import ProfessionalTopbar from "@components/ProfessionalTopbar";
 
 const appointments = [
   { time: "08:00", name: "Marina Oliveira", initials: "MO", type: "Consulta de retorno", status: "Confirmado" },
@@ -30,19 +18,10 @@ const queue = [
 
 export default function ProfissionalHome() {
   return <div className="min-h-screen bg-fundo font-sans text-marinho">
-    <aside className="fixed inset-y-0 left-0 hidden w-sidebar flex-col bg-marinho p-4 text-white lg:flex">
-      <div className="mb-6"><img src={logo} alt="Clínica Conecta" className="h-8 w-auto object-contain"/></div>
-      <p className="mb-2 text-[13px] uppercase text-gray5">Área do profissional</p><p className="mb-3 text-[12px] font-bold tracking-wide text-baby">MENU</p>
-      <nav className="flex flex-col gap-1">{menu.map(item => <Link key={item.label} to={item.to} className={`flex items-center gap-2 rounded-lg px-2 py-2 text-[12px] transition hover:bg-bic ${item.to === "/profissional" ? "bg-bic font-semibold text-white" : "text-gray5"}`}><i className={`bi ${item.icon} text-xs`}/>{item.label}</Link>)}</nav>
-      <Link to="/" className="mt-6 flex items-center gap-2 px-2 py-2 text-[12px] text-red"><i className="bi bi-box-arrow-right"/>Sair</Link>
-    </aside>
-    <div className="bg-marinho text-white lg:hidden"><div className="flex h-14 items-center px-4"><img src={logo} alt="Clínica Conecta" className="h-8 w-auto"/></div><nav className="flex gap-1 overflow-x-auto px-3 pb-3">{menu.map(item => <Link key={item.label} to={item.to} className={`flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-xs ${item.to === "/profissional" ? "bg-bic" : "text-gray5"}`}><i className={`bi ${item.icon}`}/>{item.label}</Link>)}</nav></div>
+    <ProfessionalSidebar />
 
     <div className="min-h-screen lg:ml-sidebar">
-      <header className="flex min-h-[53px] items-center justify-between border-b border-borda bg-white px-4 py-2 sm:px-6">
-        <div><span className="text-[12px] text-gray5">Área do profissional</span><h1 className="text-sm font-extrabold leading-tight text-marinho">Visão geral</h1></div>
-        <div className="flex items-center gap-3"><button type="button" aria-label="Notificações" className="flex size-9 items-center justify-center rounded-lg bg-iconesTopBar text-safira"><i className="bi bi-bell"/></button><button type="button" className="flex items-center gap-2 rounded-lg bg-iconesTopBar p-1.5 text-left"><span className="flex size-8 items-center justify-center rounded-lg bg-bic text-[12px] font-bold text-white">HM</span><span className="hidden text-[13px] sm:block"><b className="block text-marinho">Dra. Helena Martins</b><span className="text-gray5">Cardiologista</span></span><i className="bi bi-chevron-down text-[13px] text-gray5"/></button></div>
-      </header>
+      <ProfessionalTopbar title="Visão geral" />
 
       <main className="space-y-5 p-4 sm:p-6 lg:p-7">
         <section><h2 className="text-lg font-extrabold text-marinho">Bom dia, Dra. Helena!</h2><p className="mt-1 text-xs font-medium text-gray2">Confira um resumo da sua rotina para hoje, 18 de junho.</p></section>

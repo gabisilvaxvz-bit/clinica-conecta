@@ -10,6 +10,11 @@ import MeusAgendamentos from "@pages/MeusAgendamentos/meusAgendamentos";
 import ResultadoExames from "@pages/ResultadoExames/resultadoExames";
 import Configuracoes from "@pages/Configuracoes/Configuracoes";
 import ProfissionalHome from "@pages/Profissional/ParteDoProfissional/home";
+import ProfissionalExames from "@pages/Profissional/P_Exames/P_Exames";
+import MinhaAgenda1 from "@pages/Profissional/MinhaAgenda/MinhaAgenda1";
+import P_ResultadoExames1 from "@pages/Profissional/P_ResultadoExames/P_ResultadoExames1";
+import MeusAtendimentos1 from "@pages/Profissional/MeusAtendimentos/MeusAtendimentos1";
+import P_MeusEncaminhamentos1 from "@pages/Profissional/P_MeusEncaminhamentos/P_MeusEncaminhamentos1";
 
 
 
@@ -31,6 +36,11 @@ export default function AppRouter() {
         <Route path="configuracoes" element={<Configuracoes/>}/>
         <Route path= "meus-agendamentos" element={<MeusAgendamentos/>}/>
         <Route path="/profissional" element={<ProfissionalHome />} />
+        <Route path="/profissional/exames" element={<ProfissionalExames />} />
+        <Route path="/profissional/resultados" element={<P_ResultadoExames1 />} />
+        <Route path="/profissional/agenda" element={<MinhaAgenda1 />} />
+        <Route path="/profissional/atendimentos" element={<MeusAtendimentos1 />} />
+        <Route path="/profissional/encaminhamentos" element={<P_MeusEncaminhamentos1 />} />
 
       </Routes>
     </BrowserRouter>
