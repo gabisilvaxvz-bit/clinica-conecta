@@ -44,7 +44,7 @@ export default function Home() {
           </button>
           <button className="flex items-center justify-center gap-3 rounded-lg border border-dashed border-gray4 bg-baby px-4 py-3 font-semibold text-white transition hover:bg-bic sm:py-2">
             <i className="bi bi-people" aria-hidden="true"></i>
-            Fila Online
+            <Link to="/fila-online">Fila Online</Link>
           </button>
         </div>
       </section>

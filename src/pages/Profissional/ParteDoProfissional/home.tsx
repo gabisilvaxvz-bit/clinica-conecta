@@ -26,7 +26,7 @@ export default function ProfissionalHome() {
       <main className="space-y-5 p-4 sm:p-6 lg:p-7">
         <section><h2 className="text-lg font-extrabold text-marinho">Bom dia, Dra. Helena!</h2><p className="mt-1 text-xs font-medium text-gray2">Confira um resumo da sua rotina para hoje, 18 de junho.</p></section>
 
-        <section aria-label="Resumo do dia" className="grid gap-4 md:grid-cols-3">
+        <section aria-label="Resumo do dia" className="grid gap-12 md:grid-cols-3">
           <SummaryCard icon="bi-calendar-event" title="Consultas hoje" value="08" description="5 confirmadas · 3 aguardando"/>
           <SummaryCard icon="bi-clock" title="Próximo atendimento" value="09:00" description="Carlos Henrique · Presencial" highlighted/>
           <SummaryCard icon="bi-clipboard2-pulse" title="Exames para avaliar" value="06" description="2 sinalizados como prioritários"/>
@@ -34,9 +34,9 @@ export default function ProfissionalHome() {
 
         <section className="grid items-start gap-5 md:grid-cols-[minmax(0,1.8fr)_minmax(230px,1fr)]">
           <div className="overflow-hidden rounded-xl border border-borda bg-white">
-            <div className="flex items-center justify-between gap-3 px-3 py-3 sm:px-4"><div><h3 className="text-[13px] font-extrabold text-marinho">Agenda de hoje</h3><p className="text-[12px] text-gray5">Seus próximos atendimentos</p></div><Link to="/profissional/agenda" className="shrink-0 text-[13px] font-bold text-bic">Ver agenda completa <i className="bi bi-arrow-right"/></Link></div>
-            <div className="grid grid-cols-[54px_minmax(100px,1fr)_minmax(100px,1fr)_auto] gap-2 bg-[#e9e9e9] px-3 py-2 text-[12px] uppercase text-gray5 sm:px-4"><span>Horário</span><span>Paciente</span><span className="hidden sm:block">Atendimento</span><span>Status</span></div>
-            {appointments.map(item => <div key={item.time} className="grid grid-cols-[54px_minmax(100px,1fr)_minmax(100px,1fr)_auto] items-center gap-2 border-t border-borda px-3 py-2 sm:px-4"><span className="text-[12px] font-extrabold text-bic">{item.time}</span><span className="flex min-w-0 items-center gap-1.5"><span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-bic text-[12px] text-white">{item.initials}</span><b className="truncate text-[12px] text-marinho">{item.name}</b></span><span className="hidden truncate text-[12px] text-gray2 sm:block">{item.type}</span><span className={`whitespace-nowrap rounded-full px-2 py-1 text-[13px] font-bold ${item.status === "Confirmado" ? "bg-icone text-bic" : item.status === "Aguardando" ? "bg-orange-100 text-orange-700" : "bg-green-100 text-green-700"}`}>{item.status}</span></div>)}
+            <div className="flex items-center justify-between gap-3 px-3 py-3 sm:px-4"><div><h3 className="text-[13px] font-extrabold text-marinho">Agenda de hoje</h3><p className="text-[12px] text-gray5 mt-1">Seus próximos atendimentos</p></div><Link to="/profissional/agenda" className="shrink-0 text-[13px] font-bold text-bic">Ver agenda completa <i className="bi bi-arrow-right"/></Link></div>
+            <div className="grid grid-cols-[0.8fr_1.5fr_1.4fr_1fr] gap-2 bg-[#e9e9e9] px-3 py-2 text-center text-[12px] uppercase text-gray5 sm:px-4"><span>Horário</span><span>Paciente</span><span className="hidden sm:block">Atendimento</span><span>Status</span></div>
+            {appointments.map(item => <div key={item.time} className="grid grid-cols-[0.8fr_1.5fr_1.4fr_1fr] items-center gap-2 border-t border-borda px-3 py-2 sm:px-4"><span className="text-center text-[12px] font-extrabold text-bic">{item.time}</span><span className="flex min-w-0 items-center justify-center gap-1.5"><span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-bic text-[12px] text-white">{item.initials}</span><b className="truncate text-[12px] text-marinho">{item.name}</b></span><span className="hidden truncate text-center text-[12px] text-gray2 sm:block">{item.type}</span><span className={`justify-self-center whitespace-nowrap rounded-full px-2 py-1 text-[13px] font-bold ${item.status === "Confirmado" ? "bg-icone text-bic" : item.status === "Aguardando" ? "bg-orange-100 text-orange-700" : "bg-green-100 text-green-700"}`}>{item.status}</span></div>)}
           </div>
 
           <div className="overflow-hidden rounded-xl border border-borda bg-white">

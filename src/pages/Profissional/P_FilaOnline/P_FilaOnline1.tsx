@@ -37,7 +37,7 @@ export default function P_FilaOnline1() {
           <header className="border-b border-borda px-4 py-4"><h2 className="text-base font-extrabold text-marinho">Pacientes na fila</h2><p className="mt-0.5 text-xs text-gray5">Ordem por horário de entrada</p></header>
           {patients.length ? patients.map((patient, index) => <article key={patient.id} className="flex flex-wrap items-center gap-3 border-b border-borda px-4 py-3 last:border-b-0 sm:gap-4 sm:px-5">
             <span className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-[#dceaf4] text-[10px] text-marinho">{index + 1}</span>
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-bic text-xs text-white">{patient.initials}</span>
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-bic text-xs text-marinho">{patient.initials}</span>
             <div className="min-w-[130px] flex-1"><p className="text-xs font-semibold text-bic">{patient.name}</p><p className="mt-0.5 text-[10px] text-gray5">Retorno · Entrou às {patient.arrival}</p></div>
             <div className="ml-auto min-w-[80px] text-right"><p className="text-[10px] text-gray5">Tempo de espera</p><p className="text-xs font-extrabold text-marinho">{patient.wait} min</p></div>
             <button type="button" onClick={() => callPatient(patient)} className="w-full rounded-lg bg-bic px-4 py-2 text-xs font-semibold text-white transition hover:bg-safira sm:ml-4 sm:w-auto">Chamar paciente</button>

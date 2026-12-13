@@ -30,7 +30,7 @@ export default function P_MeusEncaminhamentos1() {
     <div className="min-h-screen lg:ml-sidebar">
       <ProfessionalTopbar title="Encaminhamentos" />
       <main className="space-y-5 p-4 sm:p-6 lg:p-7">
-        <p className="text-xs text-gray5">Acompanhe cada etapa do cuidado compartilhado com outros profissionais.</p>
+        <p className="text-xs text-gray5 font-semibold">Acompanhe cada etapa do cuidado compartilhado com outros profissionais.</p>
 
         <section aria-label="Resumo dos encaminhamentos" className="grid gap-4 md:grid-cols-3">
           <Summary icon="bi-clock" value={counts.encaminhado} label="Encaminhado"/>
@@ -38,8 +38,8 @@ export default function P_MeusEncaminhamentos1() {
           <Summary icon="bi-check-lg" value={counts.concluidos} label="Concluídos"/>
         </section>
 
-        <section className="overflow-hidden rounded-xl border border-borda bg-white">
-          <header className="border-b border-borda px-4 py-3"><h2 className="text-sm font-extrabold text-marinho">Painel de acompanhamento</h2><p className="mt-1 text-xs text-gray5">Fluxo dos encaminhamentos solicitados</p></header>
+        <section className="overflow-hidden rounded-xl border border-borda border-baby bg-white ">
+          <header className="border-b border-borda border-baby px-4 py-3"><h2 className="text-sm font-extrabold text-marinho">Painel de acompanhamento</h2><p className="mt-1 text-xs text-gray5">Fluxo dos encaminhamentos solicitados</p></header>
           <div className="space-y-4 p-4 sm:px-5 sm:py-3">
             {referrals.map(referral => <article key={referral.id} className="overflow-hidden rounded-xl border border-[#cbdced]">
               <div className="grid gap-3 px-3 py-3 sm:grid-cols-[minmax(210px,1.1fr)_minmax(190px,1fr)_minmax(180px,1fr)_auto] sm:items-center sm:px-4">
@@ -48,7 +48,7 @@ export default function P_MeusEncaminhamentos1() {
                 <div className="sm:text-left"><p className="text-[10px] uppercase text-gray5">Médico responsável</p><p className="text-xs font-bold text-bic">Dra. Helena Martins</p><p className="text-[10px] text-gray5">Cardiologia · CRM 123456</p></div>
                 <span className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-[10px] sm:min-w-[80px] ${statusClass[referral.status]}`}><i className="bi bi-circle-fill text-[7px]"/>{referral.status}</span>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-borda px-3 py-2.5 sm:px-4"><div><p className="text-[10px] uppercase text-gray5">Motivo do encaminhamento</p><p className="mt-1 text-[10px] text-gray5">{referral.reason}</p></div><button type="button" onClick={() => setSelected(referral)} className="shrink-0 rounded-lg bg-[#dce8f3] px-2.5 py-1.5 text-[11px] font-semibold text-bic hover:bg-icone">Ver detalhes <i className="bi bi-arrow-right ml-1" aria-hidden="true"/></button></div>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-borda px-3 py-2.5 sm:px-4"><div><p className="text-[10px] uppercase text-gray5 mt-3">Motivo do encaminhamento</p><p className="mt-1 text-[10px] text-gray5">{referral.reason}</p></div><button type="button" onClick={() => setSelected(referral)} className="shrink-0 rounded-lg bg-[#dce8f3] px-2.5 py-1.5 text-[11px] font-semibold text-bic hover:bg-icone">Ver detalhes <i className="bi bi-arrow-right ml-1" aria-hidden="true"/></button></div>
             </article>)}
           </div>
         </section>
