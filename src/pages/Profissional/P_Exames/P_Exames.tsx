@@ -35,7 +35,7 @@ export default function ProfessionalExams() {
       <ProfessionalTopbar title="Exames" />
 
       <main className="p-4 sm:p-6 lg:p-7">
-        <p className="mb-8 text-xs text-gray5">Gerencie solicitações e acompanhe os exames dos seus pacientes.</p>
+        <p className="mb-8 text-xs font-semibold text-gray5">Gerencie solicitações e acompanhe os exames dos seus pacientes.</p>
         <section className="overflow-hidden rounded-xl border border-borda bg-white">
           <div className="flex flex-wrap items-center gap-3 px-4 py-3 sm:px-7 sm:py-4">
             <label className="relative block w-full sm:max-w-[470px] flex-1"><span className="sr-only">Buscar por pacientes ou exames</span><i className="bi bi-search absolute left-4 top-1/2 -translate-y-1/2 text-sm text-gray5"/><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Buscar por pacientes...." className="w-full rounded-lg border border-borda bg-white py-2.5 pl-11 pr-3 text-xs text-marinho outline-none placeholder:text-gray5 focus:border-bic focus:ring-2 focus:ring-bic/10"/></label>
@@ -53,7 +53,7 @@ export default function ProfessionalExams() {
               </tr>)}{filteredExams.length === 0 && <tr><td colSpan={5} className="px-6 py-12 text-center text-xs text-gray5">Nenhum exame encontrado para essa busca.</td></tr>}</tbody>
             </table>
           </div>
-          <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-borda px-4 py-3 text-[10px] text-gray5 sm:px-4"><span>Exibindo {filteredExams.length} de {exams.length} registros</span><div className="ml-auto flex items-center gap-3 font-semibold"><button type="button" disabled className="text-gray5/70">Anterior</button><span className="flex size-7 items-center justify-center rounded bg-bic text-xs font-bold text-white">1</span><button type="button" disabled className="text-gray5/70">Próxima</button></div></footer>
+          <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-borda px-4 py-3 text-[10px] text-gray5 font-bold sm:px-4"><span>Exibindo {filteredExams.length} de {exams.length} registros</span><div className="ml-auto flex items-center gap-3 font-semibold"><button type="button" disabled className="text-gray5/70">Anterior</button><span className="flex size-7 items-center justify-center rounded bg-bic text-xs font-bold text-white">1</span><button type="button" disabled className="text-gray5/70">Próxima</button></div></footer>
         </section>
       </main>
     </div>
