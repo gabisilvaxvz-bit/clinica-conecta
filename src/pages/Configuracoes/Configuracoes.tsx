@@ -39,7 +39,7 @@ function PreferenceRow({ title, description, checked, onChange }: PreferenceRowP
   return (
     <div className="flex items-center justify-between gap-4 border-t border-borda py-3">
       <div>
-        <p className="text-xs font-bold text-marinho">{title}</p>
+        <p className="text-sm font-bold text-marinho">{title}</p>
         <p className="mt-0.5 text-[11px] leading-4 text-gray5">{description}</p>
       </div>
       <ToggleSwitch label={title} checked={checked} onChange={onChange} />
@@ -51,7 +51,7 @@ function CardHeading({ icon, title, description }: { icon: string; title: string
   return (
     <div className="mb-3 flex items-center gap-3">
       <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-iconesTopBar text-bic">
-        <i className="bi bi-bell"
+        <i className={`bi ${icon}`}
           style={{ WebkitTextStroke: "1px" }}
           aria-hidden="true" />
       </span>
@@ -116,7 +116,7 @@ export default function Configuracoes() {
 
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-8">
-            <section className={cardClass}>
+            <section className="max-w-5xl rounded-xl border border-borda bg-white px-6 pt-6 pb-3">
               <CardHeading
                 icon="bi-bell"
                 title="Notificações e lembretes"
@@ -148,19 +148,19 @@ export default function Configuracoes() {
               />
             </section>
 
-            <section className={cardClass}>
+            <section className="rounded-xl border border-borda bg-white px-6 pt-6 pb-3">
               <CardHeading
                 icon="bi-universal-access"
                 title="Leitura e acessibilidade"
                 description="Adapte a interface às suas preferências visuais."
               />
-              <div className="mb-2 grid grid-cols-1 gap-2 border-t border-borda pt-3 sm:grid-cols-2">
+              <div className="mb-2 grid grid-cols-1 gap-4 border-t border-borda pt-3 sm:grid-cols-2">
                 <label className="block text-[10px] font-semibold uppercase text-gray5">
                   Idioma
                   <select
                     value={acessibilidade.idioma}
                     onChange={(evento) => alterarAcessibilidade("idioma", evento.target.value)}
-                    className="mt-1 block w-full rounded-lg border border-borda bg-white px-2 py-1.5 text-xs font-normal normal-case text-marinho outline-none focus:border-bic focus:ring-1 focus:ring-bic"
+                    className="mt-1 block w-full rounded-lg border border-borda bg-white px-2 py-2 text-xs font-normal normal-case text-marinho outline-none focus:border-bic focus:ring-1 focus:ring-bic"
                   >
                     <option value="pt-BR">Português (Brasil)</option>
                     <option value="en-US">English (US)</option>
@@ -172,7 +172,7 @@ export default function Configuracoes() {
                   <select
                     value={acessibilidade.tamanhoTexto}
                     onChange={(evento) => alterarAcessibilidade("tamanhoTexto", evento.target.value)}
-                    className="mt-1 block w-full rounded-lg border border-borda bg-white px-2 py-1.5 text-xs font-normal normal-case text-marinho outline-none focus:border-bic focus:ring-1 focus:ring-bic"
+                    className="mt-1 block w-full rounded-lg border border-borda bg-white px-2 py-2 text-xs font-normal normal-case text-marinho outline-none focus:border-bic focus:ring-1 focus:ring-bic"
                   >
                     <option value="pequeno">Pequeno</option>
                     <option value="padrao">Padrão</option>
@@ -214,15 +214,16 @@ export default function Configuracoes() {
           </div>
 
           <aside className="space-y-3 lg:col-span-4">
-            <section className={cardClass}>
-              <CardHeading icon="bi-lock" title="Segurança da conta" description="" />
-              <p className="text-[11px] leading-4 text-gray5">
-                Mantenha sua senha pessoal e não compartilhe o acesso ao portal.
-              </p>
-              <button type="button" className="mt-2 w-full rounded-lg border border-borda bg-iconesTopBar px-3 py-2 text-[11px] font-bold text-bic transition hover:bg-icone">
-                Alterar senha
-              </button>
-              <div className="mt-2 border-t border-borda pt-2">
+              <section className="flex min-h-[240px] w-full flex-col rounded-xl border border-borda bg-white p-5">
+                <CardHeading icon="bi-lock" title="Segurança da conta" description="" />
+                  <p className="text-[11px] leading-4 text-gray5">
+                    Mantenha sua senha pessoal e não compartilhe o acesso ao portal.
+                  </p>
+                  <button type="button" className="mt-2 w-full rounded-lg border border-borda bg-iconesTopBar px-3 py-2 text-[11px] font-bold text-bic transition hover:bg-icone">
+                    Alterar senha
+                  </button>
+                
+              <div className="mt-auto border-t border-borda pt-3">
                 <p className="text-[9px] font-semibold uppercase text-gray5">Sessão atual</p>
                 <div className="mt-2 flex items-center gap-2">
                   <span className="flex size-7 items-center justify-center rounded-lg bg-iconesTopBar text-gray5"><i className="bi bi-display" aria-hidden="true" /></span>
@@ -232,28 +233,30 @@ export default function Configuracoes() {
               </div>
             </section>
 
-            <section className={cardClass}>
+            <section className="flex min-h-[220px] w-full flex-col rounded-xl border border-borda bg-white p-5">
               <CardHeading icon="bi-shield-check" title="Privacidade e permissões" description="" />
-              <p className="mb-2 text-[11px] leading-4 text-gray5">
+              <p className="mb-3 text-[11px] leading-4 text-gray5">
                 Saiba como suas informações são usadas e gerencie suas autorizações. Os avisos de atendimento são separados de conteúdos institucionais.
               </p>
-              {[
-                "Gerenciar autorizações",
-                "Consultar política de privacidade",
-                "Solicitar cópia dos meus dados",
-              ].map((item) => (
-                <button key={item} type="button" className="flex w-full items-center justify-between border-t border-borda py-2 text-left text-[10px] font-bold text-bic hover:underline">
-                  {item}<i className="bi bi-chevron-right" aria-hidden="true" />
-                </button>
-              ))}
+              <div className="mt-auto">
+                {[
+                  "Gerenciar autorizações",
+                  "Consultar política de privacidade",
+                  "Solicitar cópia dos meus dados",
+                ].map((item) => (
+                  <button key={item} type="button" className="flex w-full items-center justify-between border-t border-borda py-2 text-left text-[10px] font-bold text-bic hover:underline">
+                    {item}<i className="bi bi-chevron-right" aria-hidden="true" />
+                  </button>
+                ))}
+              </div>
             </section>
 
-            <section className="rounded-xl bg-safira p-4 text-white">
+            <section className="flex min-h-[112px] w-full flex-col rounded-xl bg-safira p-5 text-white">
               <h2 className="text-xs font-bold">Gerenciar minha conta</h2>
               <p className="mt-2 text-[10px] leading-4 text-baby">
                 Para solicitar o encerramento da conta, fale com a equipe responsável pelo portal.
               </p>
-              <button type="button" className="mt-2 text-[10px] font-semibold text-baby hover:underline">➜ &nbsp;Solicitar atendimento</button>
+              <button type="button" className="mt-auto pt-2 text-left text-[10px] font-semibold text-baby hover:underline">➜ &nbsp;Solicitar atendimento</button>
             </section>
           </aside>
         </div>
