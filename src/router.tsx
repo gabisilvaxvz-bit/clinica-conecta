@@ -15,6 +15,7 @@ import MinhaAgenda1 from "@pages/Profissional/MinhaAgenda/MinhaAgenda1";
 import P_ResultadoExames1 from "@pages/Profissional/P_ResultadoExames/P_ResultadoExames1";
 import MeusAtendimentos1 from "@pages/Profissional/MeusAtendimentos/MeusAtendimentos1";
 import P_MeusEncaminhamentos1 from "@pages/Profissional/P_MeusEncaminhamentos/P_MeusEncaminhamentos1";
+import P_FilaOnline1 from "@pages/Profissional/P_FilaOnline/P_FilaOnline1";
 
 
 
@@ -41,6 +42,7 @@ export default function AppRouter() {
         <Route path="/profissional/agenda" element={<MinhaAgenda1 />} />
         <Route path="/profissional/atendimentos" element={<MeusAtendimentos1 />} />
         <Route path="/profissional/encaminhamentos" element={<P_MeusEncaminhamentos1 />} />
+        <Route path="/profissional/fila-online" element={<P_FilaOnline1 />} />
 
       </Routes>
     </BrowserRouter>
