@@ -10,7 +10,7 @@ const menu = [
   { label: "Resultados de exames", icon: "bi-search", to: "/resultados-exames" },
   { label: "Meus agendamentos", icon: "bi-calendar-check", to: "/meus-agendamentos" },
   { label: "Fila online", icon: "bi-people", to: "/fila-online" },
-  { label: "Meu perfil", icon: "bi-person", to: "#" },
+  { label: "Meu perfil", icon: "bi-person", to: "/meu-perfil" },
   { label: "Configurações", icon: "bi-gear", to: "/configuracoes" },
   { label: "Sair", icon: "bi-box-arrow-right", to: "#" },
 ];

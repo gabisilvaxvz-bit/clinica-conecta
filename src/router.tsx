@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import Home from "./pages/Home/home";
 import FilaOnline from "./pages/FilaOnline/filaOnline";
+import MeuPerfil from "@pages/meuPerfil/meuPerfil";
 import AgendarConsulta1 from "@pages/AgendarConsultas/AgendarConsulta1";
 import AgendarExames1 from "@pages/AgendarExames/AgendarExames1"; 
 import AgendarExames2 from "@pages/AgendarExames/AgendarExames2";
@@ -29,6 +30,8 @@ export default function AppRouter() {
 
         <Route path="/fila-online" element={<FilaOnline />} />
 
+        <Route path="/meu-perfil" element={<MeuPerfil />} />
+
         <Route path="/agendar-consulta1" element={<AgendarConsulta1 />} />
         <Route path="/agendar-exames1" element={<AgendarExames1 />} />
         <Route path="/agendar-exames2" element={<AgendarExames2 />} />
@@ -43,6 +46,7 @@ export default function AppRouter() {
         <Route path="/profissional/atendimentos" element={<MeusAtendimentos1 />} />
         <Route path="/profissional/encaminhamentos" element={<P_MeusEncaminhamentos1 />} />
         <Route path="/profissional/fila-online" element={<P_FilaOnline1 />} />
+        <Route path="/meu-perfil" element={<MeuPerfil />} />
 
       </Routes>
     </BrowserRouter>

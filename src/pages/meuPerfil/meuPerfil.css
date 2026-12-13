@@ -1,0 +1,337 @@
+/* Tela Meu perfil.
+   Todas as classes começam com "mp-" para não conflitar com o CSS que já existe. */
+
+.mp-page {
+  --mp-azul: #1447c9;
+  --mp-azul-escuro: #0b2f8a;
+  --mp-navy: #0f1b3d;
+  --mp-texto-suave: #6b7a99;
+  --mp-borda: #dbe4f3;
+  --mp-fundo-claro: #eef3fa;
+
+  color: var(--mp-navy);
+  padding-bottom: 24px;
+}
+
+/* Cabeçalho */
+.mp-header {
+  margin-bottom: 24px;
+}
+
+.mp-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.mp-subtitle {
+  margin: 0;
+  color: var(--mp-texto-suave);
+}
+
+/* Cards */
+.mp-card {
+  background: #fff;
+  border: 1px solid var(--mp-borda);
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+
+.mp-card-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.mp-card-icone {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--mp-fundo-claro);
+  color: var(--mp-azul);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+}
+
+.mp-card-titulo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Card do perfil (esquerda) */
+.mp-perfil-card {
+  padding: 28px;
+}
+
+.mp-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--mp-azul);
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.mp-perfil-nome {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.mp-perfil-tipo {
+  margin: 0 0 16px;
+  color: var(--mp-texto-suave);
+  font-size: 0.9rem;
+}
+
+.mp-selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--mp-fundo-claro);
+  color: var(--mp-azul-escuro);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+
+.mp-btn-foto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: var(--mp-fundo-claro);
+  border: 1px solid var(--mp-borda);
+  border-radius: 10px;
+  padding: 12px;
+  color: var(--mp-azul);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+}
+
+.mp-btn-foto:hover {
+  background: #e2eaf7;
+  color: var(--mp-azul);
+  border-color: var(--mp-borda);
+}
+
+.mp-nota {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--mp-texto-suave);
+}
+
+.mp-nota-card {
+  margin-top: 16px;
+}
+
+/* Card azul "Seus dados, seu controle" */
+.mp-controle {
+  background: linear-gradient(135deg, #0b3a9e 0%, #0a2f84 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.mp-controle-icone {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  margin-bottom: 28px;
+}
+
+.mp-controle-titulo {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.mp-controle-texto {
+  font-size: 0.85rem;
+  color: #c3d5f7;
+  margin: 0 0 16px;
+}
+
+.mp-controle-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #8fd0f0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mp-controle-link:hover {
+  text-decoration: underline;
+  color: #8fd0f0;
+}
+
+/* Campos do formulário */
+.mp-campo {
+  display: flex;
+  flex-direction: column;
+}
+
+.mp-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #4a5a7a;
+  margin-bottom: 6px;
+}
+
+.mp-input {
+  background-color: var(--mp-fundo-claro);
+  border: 1px solid var(--mp-borda);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  color: var(--mp-navy);
+}
+
+.mp-input::placeholder {
+  color: #a3afc8;
+}
+
+.mp-input:focus {
+  background-color: #fff;
+  border-color: var(--mp-azul);
+  box-shadow: 0 0 0 0.2rem rgba(20, 71, 201, 0.15);
+  color: var(--mp-navy);
+}
+
+.mp-input[readonly] {
+  cursor: not-allowed;
+}
+
+.mp-input[readonly]:focus {
+  background-color: var(--mp-fundo-claro);
+  border-color: var(--mp-borda);
+  box-shadow: none;
+}
+
+/* Input com ícone à direita */
+.mp-input-icone {
+  position: relative;
+}
+
+.mp-input-icone .mp-input {
+  padding-right: 44px;
+}
+
+.mp-input-icone > i {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--mp-texto-suave);
+  pointer-events: none;
+}
+
+.mp-input-icone > i.mp-icone-ok {
+  color: var(--mp-azul);
+}
+
+/* Botões de ação */
+.mp-acoes {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.mp-btn-descartar {
+  background: #fff;
+  border: 1px solid var(--mp-borda);
+  border-radius: 10px;
+  padding: 12px 22px;
+  color: var(--mp-texto-suave);
+  font-weight: 600;
+}
+
+.mp-btn-descartar:hover:not(:disabled) {
+  background: var(--mp-fundo-claro);
+  color: var(--mp-navy);
+  border-color: var(--mp-borda);
+}
+
+.mp-btn-salvar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--mp-azul);
+  border: 1px solid var(--mp-azul);
+  border-radius: 10px;
+  padding: 12px 22px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.mp-btn-salvar:hover:not(:disabled) {
+  background: var(--mp-azul-escuro);
+  border-color: var(--mp-azul-escuro);
+  color: #fff;
+}
+
+.mp-btn-salvar:disabled {
+  background: #8fd0f0;
+  border-color: #8fd0f0;
+  color: #fff;
+  opacity: 1;
+}
+
+.mp-btn-descartar:disabled {
+  opacity: 0.7;
+}
+
+/* Rodapé */
+.mp-footer {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #9aa7c2;
+  margin-top: 24px;
+}
+
+.mp-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mp-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Mobile */
+@media (max-width: 575.98px) {
+  .mp-card {
+    padding: 20px;
+  }
+
+  .mp-acoes > .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
