@@ -70,16 +70,33 @@ const pegarIniciais = (nome: string) => {
 interface CampoProps {
   id: string;
   label: string;
+  className?: string;
   children: ReactNode;
 }
 
-function Campo({ id, label, children }: CampoProps) {
+function Campo({ id, label, className = '', children }: CampoProps) {
   return (
-    <div className="mp-campo">
+    <div className={`mp-campo ${className}`}>
       <label htmlFor={id} className="mp-label">
         {label}
       </label>
       {children}
+    </div>
+  );
+}
+
+interface CabecalhoProps {
+  icone: string;
+  titulo: string;
+}
+
+function CabecalhoCard({ icone, titulo }: CabecalhoProps) {
+  return (
+    <div className="mp-card-cabecalho">
+      <span className="mp-card-icone">
+        <i className={`bi ${icone}`} aria-hidden="true"></i>
+      </span>
+      <h2 className="mp-card-titulo">{titulo}</h2>
     </div>
   );
 }
@@ -113,7 +130,7 @@ export default function MeuPerfil() {
 
   return (
     <Layout title="Meu Perfil">
-      <div className="mp-page">
+      <div className="mp-page" translate="no">
         <header className="mp-header">
           <h1 className="mp-title">Meu perfil</h1>
           <p className="mp-subtitle">
@@ -123,9 +140,9 @@ export default function MeuPerfil() {
         </header>
 
         <form onSubmit={salvar} noValidate>
-          <div className="row g-4">
+          <div className="mp-layout">
             {/* Coluna da esquerda */}
-            <div className="col-12 col-lg-4 col-xl-3">
+            <aside className="mp-lateral">
               <section className="mp-card mp-perfil-card">
                 <div className="mp-avatar" aria-hidden="true">
                   {pegarIniciais(form.nomeCompleto)}
@@ -138,7 +155,7 @@ export default function MeuPerfil() {
                   E-mail verificado
                 </span>
 
-                <button type="button" className="btn mp-btn-foto">
+                <button type="button" className="mp-btn-foto">
                   <i className="bi bi-camera" aria-hidden="true"></i>
                   Alterar foto
                 </button>
@@ -163,101 +180,81 @@ export default function MeuPerfil() {
                   <i className="bi bi-arrow-right" aria-hidden="true"></i>
                 </a>
               </section>
-            </div>
+            </aside>
 
             {/* Coluna da direita */}
-            <div className="col-12 col-lg-8 col-xl-9">
+            <div className="mp-principal">
               {/* Dados pessoais */}
               <section className="mp-card">
-                <div className="mp-card-cabecalho">
-                  <span className="mp-card-icone">
-                    <i className="bi bi-person" aria-hidden="true"></i>
-                  </span>
-                  <h2 className="mp-card-titulo">Dados pessoais</h2>
-                </div>
+                <CabecalhoCard icone="bi-person" titulo="Dados pessoais" />
 
-                <div className="row g-3">
-                  <div className="col-12">
-                    <Campo id="nomeCompleto" label="Nome completo">
+                <div className="mp-grid mp-grid-2">
+                  <Campo id="nomeCompleto" label="Nome completo" className="mp-span-2">
+                    <input
+                      id="nomeCompleto"
+                      type="text"
+                      className="mp-input"
+                      value={form.nomeCompleto}
+                      onChange={atualizar('nomeCompleto')}
+                    />
+                  </Campo>
+
+                  <Campo id="nomeSocial" label="Nome social (opcional)">
+                    <input
+                      id="nomeSocial"
+                      type="text"
+                      className="mp-input"
+                      placeholder="Não informado"
+                      value={form.nomeSocial}
+                      onChange={atualizar('nomeSocial')}
+                    />
+                  </Campo>
+
+                  <Campo id="cpf" label="CPF">
+                    <div className="mp-input-icone">
                       <input
-                        id="nomeCompleto"
+                        id="cpf"
                         type="text"
-                        className="form-control mp-input"
-                        value={form.nomeCompleto}
-                        onChange={atualizar('nomeCompleto')}
+                        className="mp-input"
+                        value={cpfMascarado}
+                        readOnly
                       />
-                    </Campo>
-                  </div>
+                      <i className="bi bi-lock" aria-hidden="true"></i>
+                    </div>
+                  </Campo>
 
-                  <div className="col-12 col-md-6">
-                    <Campo id="nomeSocial" label="Nome social (opcional)">
+                  <Campo id="dataNascimento" label="Data de nascimento">
+                    <input
+                      id="dataNascimento"
+                      type="date"
+                      className="mp-input"
+                      value={form.dataNascimento}
+                      onChange={atualizar('dataNascimento')}
+                    />
+                  </Campo>
+
+                  <Campo id="celular" label="Celular">
+                    <input
+                      id="celular"
+                      type="tel"
+                      className="mp-input"
+                      value={form.celular}
+                      onChange={atualizar('celular', mascararTelefone)}
+                    />
+                  </Campo>
+
+                  <Campo id="email" label="E-mail" className="mp-span-2">
+                    <div className="mp-input-icone">
                       <input
-                        id="nomeSocial"
-                        type="text"
-                        className="form-control mp-input"
-                        placeholder="Não informado"
-                        value={form.nomeSocial}
-                        onChange={atualizar('nomeSocial')}
+                        id="email"
+                        type="email"
+                        className="mp-input"
+                        value={form.email}
+                        onChange={atualizar('email')}
                       />
-                    </Campo>
-                  </div>
-
-                  <div className="col-12 col-md-6">
-                    <Campo id="cpf" label="CPF">
-                      <div className="mp-input-icone">
-                        <input
-                          id="cpf"
-                          type="text"
-                          className="form-control mp-input"
-                          value={cpfMascarado}
-                          readOnly
-                        />
-                        <i className="bi bi-lock" aria-hidden="true"></i>
-                      </div>
-                    </Campo>
-                  </div>
-
-                  <div className="col-12 col-md-6">
-                    <Campo id="dataNascimento" label="Data de nascimento">
-                      <input
-                        id="dataNascimento"
-                        type="date"
-                        className="form-control mp-input"
-                        value={form.dataNascimento}
-                        onChange={atualizar('dataNascimento')}
-                      />
-                    </Campo>
-                  </div>
-
-                  <div className="col-12 col-md-6">
-                    <Campo id="celular" label="Celular">
-                      <input
-                        id="celular"
-                        type="tel"
-                        className="form-control mp-input"
-                        value={form.celular}
-                        onChange={atualizar('celular', mascararTelefone)}
-                      />
-                    </Campo>
-                  </div>
-
-                  <div className="col-12">
-                    <Campo id="email" label="E-mail">
-                      <div className="mp-input-icone">
-                        <input
-                          id="email"
-                          type="email"
-                          className="form-control mp-input"
-                          value={form.email}
-                          onChange={atualizar('email')}
-                        />
-                        <i
-                          className="bi bi-check-circle mp-icone-ok"
-                          aria-hidden="true"
-                        ></i>
-                      </div>
-                    </Campo>
-                  </div>
+                      <i className="bi bi-check-circle mp-icone-ok" aria-hidden="true"></i>
+                    </div>
+                  </Campo>
                 </div>
 
                 <p className="mp-nota mp-nota-card">
@@ -268,92 +265,79 @@ export default function MeuPerfil() {
 
               {/* Endereço */}
               <section className="mp-card">
-                <div className="mp-card-cabecalho">
-                  <span className="mp-card-icone">
-                    <i className="bi bi-geo-alt" aria-hidden="true"></i>
-                  </span>
-                  <h2 className="mp-card-titulo">Endereço</h2>
-                </div>
+                <CabecalhoCard icone="bi-geo-alt" titulo="Endereço" />
 
-                <div className="row g-3">
-                  <div className="col-12 col-md-3">
+                <div className="mp-pilha">
+                  <div className="mp-grid mp-grid-curto">
                     <Campo id="cep" label="CEP">
                       <input
                         id="cep"
                         type="text"
                         inputMode="numeric"
-                        className="form-control mp-input"
+                        className="mp-input"
                         value={form.cep}
                         onChange={atualizar('cep', mascararCep)}
                       />
                     </Campo>
-                  </div>
 
-                  <div className="col-12 col-md-9">
                     <Campo id="logradouro" label="Logradouro">
                       <input
                         id="logradouro"
                         type="text"
-                        className="form-control mp-input"
+                        className="mp-input"
                         value={form.logradouro}
                         onChange={atualizar('logradouro')}
                       />
                     </Campo>
                   </div>
 
-                  <div className="col-12 col-md-3">
+                  <div className="mp-grid mp-grid-curto">
                     <Campo id="numero" label="Número">
                       <input
                         id="numero"
                         type="text"
-                        className="form-control mp-input"
+                        className="mp-input"
                         value={form.numero}
                         onChange={atualizar('numero')}
                       />
                     </Campo>
-                  </div>
 
-                  <div className="col-12 col-md-9">
                     <Campo id="complemento" label="Complemento">
                       <input
                         id="complemento"
                         type="text"
-                        className="form-control mp-input"
+                        className="mp-input"
                         value={form.complemento}
                         onChange={atualizar('complemento')}
                       />
                     </Campo>
                   </div>
 
-                  <div className="col-12 col-md-5">
+                  <div className="mp-grid mp-grid-local">
                     <Campo id="bairro" label="Bairro">
                       <input
                         id="bairro"
                         type="text"
-                        className="form-control mp-input"
+                        className="mp-input"
                         value={form.bairro}
                         onChange={atualizar('bairro')}
                       />
                     </Campo>
-                  </div>
 
-                  <div className="col-12 col-md-5">
                     <Campo id="cidade" label="Cidade">
                       <input
                         id="cidade"
                         type="text"
-                        className="form-control mp-input"
+                        className="mp-input"
                         value={form.cidade}
                         onChange={atualizar('cidade')}
                       />
                     </Campo>
-                  </div>
 
-                  <div className="col-12 col-md-2">
                     <Campo id="estado" label="Estado">
                       <select
                         id="estado"
-                        className="form-select mp-input"
+                        className="mp-input mp-select"
                         value={form.estado}
                         onChange={atualizar('estado')}
                       >
@@ -370,37 +354,31 @@ export default function MeuPerfil() {
 
               {/* Contato de emergência */}
               <section className="mp-card">
-                <div className="mp-card-cabecalho">
-                  <span className="mp-card-icone">
-                    <i className="bi bi-telephone-inbound" aria-hidden="true"></i>
-                  </span>
-                  <h2 className="mp-card-titulo">Contato de emergência</h2>
-                </div>
+                <CabecalhoCard
+                  icone="bi-telephone-inbound"
+                  titulo="Contato de emergência"
+                />
 
-                <div className="row g-3">
-                  <div className="col-12 col-md-6">
-                    <Campo id="emergenciaNome" label="Nome e vínculo">
-                      <input
-                        id="emergenciaNome"
-                        type="text"
-                        className="form-control mp-input"
-                        value={form.emergenciaNome}
-                        onChange={atualizar('emergenciaNome')}
-                      />
-                    </Campo>
-                  </div>
+                <div className="mp-grid mp-grid-2">
+                  <Campo id="emergenciaNome" label="Nome e vínculo">
+                    <input
+                      id="emergenciaNome"
+                      type="text"
+                      className="mp-input"
+                      value={form.emergenciaNome}
+                      onChange={atualizar('emergenciaNome')}
+                    />
+                  </Campo>
 
-                  <div className="col-12 col-md-6">
-                    <Campo id="emergenciaTelefone" label="Telefone">
-                      <input
-                        id="emergenciaTelefone"
-                        type="tel"
-                        className="form-control mp-input"
-                        value={form.emergenciaTelefone}
-                        onChange={atualizar('emergenciaTelefone', mascararTelefone)}
-                      />
-                    </Campo>
-                  </div>
+                  <Campo id="emergenciaTelefone" label="Telefone">
+                    <input
+                      id="emergenciaTelefone"
+                      type="tel"
+                      className="mp-input"
+                      value={form.emergenciaTelefone}
+                      onChange={atualizar('emergenciaTelefone', mascararTelefone)}
+                    />
+                  </Campo>
                 </div>
               </section>
 
@@ -408,7 +386,7 @@ export default function MeuPerfil() {
               <div className="mp-acoes">
                 <button
                   type="button"
-                  className="btn mp-btn-descartar"
+                  className="mp-btn-descartar"
                   onClick={descartar}
                   disabled={!alterado || salvando}
                 >
@@ -416,7 +394,7 @@ export default function MeuPerfil() {
                 </button>
                 <button
                   type="submit"
-                  className="btn mp-btn-salvar"
+                  className="mp-btn-salvar"
                   disabled={!alterado || salvando}
                 >
                   <i className="bi bi-check2-all" aria-hidden="true"></i>

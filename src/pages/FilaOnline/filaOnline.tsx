@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import Layout from '@components/Layout';
 import './filaOnline.css';
@@ -96,7 +95,7 @@ export default function FilaOnline() {
 
   return (
     <Layout title="Fila Online">
-      <div className="fo-page">
+      <div className="fo-page" translate="no">
         {/* Cabeçalho da página */}
         <header className="fo-header">
           <div>
@@ -109,7 +108,7 @@ export default function FilaOnline() {
 
           <button
             type="button"
-            className="btn fo-btn-atualizar"
+            className="fo-btn-atualizar"
             onClick={atualizarFila}
             disabled={atualizando}
           >
@@ -134,27 +133,27 @@ export default function FilaOnline() {
           </span>
         </div>
 
-        <div className="row g-4">
+        <div className="fo-grid">
           {/* Coluna principal */}
-          <div className="col-12 col-xl-8">
-            {/* Card azul com a posição */}
+          <div className="fo-coluna">
+            {/* Card azul */}
             <section className="fo-hero">
               <div className="fo-hero-topo">
                 <h2 className="fo-hero-titulo">Seu atendimento está chegando.</h2>
                 <span className="fo-badge">{fila.status}</span>
               </div>
 
-              <div className="row align-items-end fo-hero-corpo">
-                <div className="col-12 col-md-5">
+              <div className="fo-hero-corpo">
+                <div className="fo-hero-posicao">
                   <div className="fo-posicao-numero">
                     {doisDigitos(fila.posicao)}
                   </div>
                   <div className="fo-posicao-texto">sua posição na fila</div>
                 </div>
 
-                <div className="col-12 col-md-7">
-                  <i className="bi bi-clock fo-hero-icone" aria-hidden="true"></i>
-                  <div className="fo-tempo">
+                <div className="fo-hero-tempo">
+                  <i className="bi bi-clock fo-tempo-icone" aria-hidden="true"></i>
+                  <div className="fo-tempo-valor">
                     {fila.esperaMin}–{fila.esperaMax} min
                   </div>
                   <div className="fo-tempo-detalhe">
@@ -174,16 +173,17 @@ export default function FilaOnline() {
             <section className="fo-card">
               <h2 className="fo-card-titulo">Cada passo</h2>
 
-              <div className="row g-4">
+              <div className="fo-etapas">
                 {etapas.map((etapa) => (
-                  <div className="col-12 col-md-4" key={etapa.id}>
-                    <div className={`fo-etapa fo-etapa-${etapa.status}`}>
-                      <span className="fo-etapa-icone">
-                        <i className={`bi ${etapa.icone}`} aria-hidden="true"></i>
-                      </span>
-                      <div className="fo-etapa-titulo">{etapa.titulo}</div>
-                      <div className="fo-etapa-detalhe">{etapa.detalhe}</div>
-                    </div>
+                  <div
+                    className={`fo-etapa fo-etapa-${etapa.status}`}
+                    key={etapa.id}
+                  >
+                    <span className="fo-etapa-icone">
+                      <i className={`bi ${etapa.icone}`} aria-hidden="true"></i>
+                    </span>
+                    <div className="fo-etapa-titulo">{etapa.titulo}</div>
+                    <div className="fo-etapa-detalhe">{etapa.detalhe}</div>
                   </div>
                 ))}
               </div>
@@ -200,28 +200,28 @@ export default function FilaOnline() {
           </div>
 
           {/* Coluna lateral */}
-          <div className="col-12 col-xl-4">
+          <aside className="fo-coluna">
             <section className="fo-card">
               <h2 className="fo-card-titulo">Seu atendimento de hoje</h2>
 
-              <dl className="fo-dados">
-                <div>
-                  <dt>Paciente</dt>
-                  <dd>{atendimento.paciente}</dd>
+              <div className="fo-dados">
+                <div className="fo-dado">
+                  <span className="fo-dado-label">Paciente</span>
+                  <span className="fo-dado-valor">{atendimento.paciente}</span>
                 </div>
-                <div>
-                  <dt>Consulta</dt>
-                  <dd>{atendimento.consulta}</dd>
+                <div className="fo-dado">
+                  <span className="fo-dado-label">Consulta</span>
+                  <span className="fo-dado-valor">{atendimento.consulta}</span>
                 </div>
-                <div>
-                  <dt>Agendado para</dt>
-                  <dd>{atendimento.agendadoPara}</dd>
+                <div className="fo-dado">
+                  <span className="fo-dado-label">Agendado para</span>
+                  <span className="fo-dado-valor">{atendimento.agendadoPara}</span>
                 </div>
-                <div>
-                  <dt>Onde aguardar</dt>
-                  <dd>{atendimento.local}</dd>
+                <div className="fo-dado">
+                  <span className="fo-dado-label">Onde aguardar</span>
+                  <span className="fo-dado-valor">{atendimento.local}</span>
                 </div>
-              </dl>
+              </div>
 
               <p className="fo-nota">
                 A sala de atendimento será informada pela equipe no momento da
@@ -234,23 +234,21 @@ export default function FilaOnline() {
 
               <div className="fo-alertas">
                 {alertas.map((alerta) => (
-                  <div className="fo-alerta-item" key={alerta.id}>
-                    <label htmlFor={`alerta-${alerta.id}`}>{alerta.label}</label>
-                    <div className="form-check form-switch m-0">
-                      <input
-                        className="form-check-input"
-                        type="checkbox"
-                        role="switch"
-                        id={`alerta-${alerta.id}`}
-                        checked={alerta.ativo}
-                        onChange={() => alternarAlerta(alerta.id)}
-                      />
-                    </div>
-                  </div>
+                  <label className="fo-alerta-item" key={alerta.id}>
+                    <span className="fo-alerta-nome">{alerta.label}</span>
+                    <input
+                      type="checkbox"
+                      role="switch"
+                      className="fo-toggle-input"
+                      checked={alerta.ativo}
+                      onChange={() => alternarAlerta(alerta.id)}
+                    />
+                    <span className="fo-toggle-trilho" aria-hidden="true"></span>
+                  </label>
                 ))}
               </div>
             </section>
-          </div>
+          </aside>
         </div>
 
         <footer className="fo-footer">
