@@ -74,21 +74,21 @@ export default function AgendarExames1() {
     <Layout title="Agendar exames">
       <div className="mx-auto w-full max-w-[1240px] space-y-5">
         <div>
-          <h2 className="text-3xl font-extrabold leading-tight text-marinho">Agendar Exames</h2>
+          <h2 className="text-2xl font-extrabold leading-tight text-marinho sm:text-3xl">Agendar Exames</h2>
           <p className="mt-1 text-sm text-gray5">Selecione os exames e escolha data e local de coleta</p>
         </div>
 
-        <div className="flex items-center rounded-xl border border-borda bg-white px-6 py-4 text-xs text-gray5">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-borda bg-white px-4 py-3 text-[11px] text-gray5 sm:flex-nowrap sm:gap-x-0 sm:px-6 sm:py-4 sm:text-xs">
           <div className="flex items-center gap-2 font-bold text-safira"><span className="flex size-5 items-center justify-center rounded-full bg-bic text-white">✓</span>Exame e unidade</div>
-          <span className="mx-5 h-px w-10 bg-borda" />
+          <span className="hidden h-px w-10 bg-borda sm:mx-5 sm:block" />
           <div className="flex items-center gap-2 font-bold text-safira"><span className="flex size-5 items-center justify-center rounded-full bg-bic text-white">2</span>Data e horário</div>
-          <span className="mx-5 h-px w-10 bg-borda" />
+          <span className="hidden h-px w-10 bg-borda sm:mx-5 sm:block" />
           <div className="flex items-center gap-2"><span className="flex size-5 items-center justify-center rounded-full bg-fundo text-gray5">3</span>Confirmação</div>
         </div>
 
         <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_330px]">
           <div className="space-y-5">
-            <section className="rounded-2xl border border-borda bg-white p-6">
+            <section className="rounded-2xl border border-borda bg-white p-4 sm:p-6">
               <h3 className="mb-5 text-lg font-extrabold text-marinho">1. Qual exame você precisa realizar?</h3>
               <div className="relative mb-4">
                 <label htmlFor="exam-search" className="mb-1 block text-[10px] font-semibold uppercase text-gray5">Pesquisar exame</label>
@@ -97,7 +97,7 @@ export default function AgendarExames1() {
                   <i className="bi bi-search absolute top-1/2 right-4 -translate-y-1/2 text-gray5" />
                 </div>
                 {examMenuOpen && examQuery.trim() && <div className="absolute z-20 mt-1 max-h-56 w-full overflow-auto rounded-lg border border-borda bg-white p-1 shadow-lg">
-                  {filteredExams.length ? filteredExams.map(exam => <button key={exam.name} type="button" onMouseDown={event => event.preventDefault()} onClick={() => selectExam(exam)} className="flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm text-marinho hover:bg-fundo"><span className="font-semibold">{exam.name}</span><span className="text-xs text-gray5">{exam.type}</span></button>) : <p className="px-3 py-3 text-sm text-gray5">Exame não encontrado</p>}
+                  {filteredExams.length ? filteredExams.map(exam => <button key={exam.name} type="button" onMouseDown={event => event.preventDefault()} onClick={() => selectExam(exam)} className="flex w-full min-w-0 items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-sm text-marinho hover:bg-fundo"><span className="min-w-0 flex-1 truncate font-semibold">{exam.name}</span><span className="shrink-0 text-xs text-gray5">{exam.type}</span></button>) : <p className="px-3 py-3 text-sm text-gray5">Exame não encontrado</p>}
                 </div>}
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
@@ -107,7 +107,7 @@ export default function AgendarExames1() {
               {selectedExam && <p className="mt-3 text-xs text-gray5">Exame selecionado: <strong className="text-safira">{selectedExam.name}</strong></p>}
             </section>
 
-            <section className="rounded-2xl border border-borda bg-white p-6">
+            <section className="rounded-2xl border border-borda bg-white p-4 sm:p-6">
               <h3 className="mb-5 text-lg font-extrabold text-marinho">2. Escolha a data e o horário de coleta</h3>
               <div className="grid gap-6 md:grid-cols-[1.15fr_0.85fr]">
                 <div>
@@ -131,7 +131,7 @@ export default function AgendarExames1() {
             </section>
           </div>
 
-          <aside className="rounded-2xl border border-borda bg-white p-6">
+          <aside className="rounded-2xl border border-borda bg-white p-4 sm:p-6">
             <span className="rounded-full bg-iconesTopBar px-3 py-1 text-[10px] font-bold text-bic"><i className="bi bi-check-circle mr-1" />Confirmação</span>
             <h3 className="mt-4 text-xl font-extrabold text-marinho">Resumo do exame</h3>
             <p className="mt-2 text-xs leading-relaxed text-gray5">Confira os detalhes antes de reservar seu horário de coleta.</p>
